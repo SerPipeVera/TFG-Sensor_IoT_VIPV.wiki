@@ -13,7 +13,7 @@ El proyecto de software se encuentra desarrollado para la plataforma de STMCUBE-
 
 ## Materiales
 
-Para el desarrollo del dispositivo, se han empleado una serie de componentes que componen el sistema electrónico digital. El componente principal es la placa de desarrollo (B-L475E-IOT01A), el cual contiene un microcontrolador de STM con toda una serie de periféricos. El resto de componentes empleados se encuentran detallados en la memoria del Trabajo Final de Grado, publicada en el siguiente enlace:  (enlace todavía no disponible)
+Para el desarrollo del dispositivo, se han empleado una serie de componentes que componen el sistema electrónico digital. El componente principal es la placa de desarrollo ([B-L475E-IOT01A](https://os.mbed.com/platforms/ST-Discovery-L475E-IOT01A/)), el cual contiene un microcontrolador de STM con toda una serie de periféricos. El resto de componentes empleados se encuentran detallados en la memoria del Trabajo Final de Grado, publicada en el siguiente enlace:  (enlace todavía no disponible)
 
 Además de dicha memoria, todos los archivos del proyecto (proyectos de simulación, de fabricación de PCB, datos de ensayos realizados, códigos...) se encuentran anexados en el siguiente enlace: [Anexo Material Sensor IoT VIPV](https://1drv.ms/u/s!Ao970LXq6wi2oxadf0IO76O5TrwR?e=pMnSlM)
 
