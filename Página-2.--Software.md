@@ -75,3 +75,45 @@ El [periodo mínimo de ThingSpeak]( https://thingspeak.com/pages/license_faq) pa
 `#define NIVELES_ADC     4095.0f` 	//Nº de niveles de los 12b del ADC, configurado desde el CUBE-MX
 
 `#define NMAX_VUELTAS_OCIO  	3`		//Nº máximo de vueltas al bucle de publicación en estado ocioso para meterse al modo de bajo consumo
+
+***
+
+## Fichero "mi_MEMS.h"
+Las macros que pueden ser modificadas por el usuario en este fichero se encuentran entre las líneas 30 Y 65.
+ función Magneto_Sensor_Handler()
+
+/* Private defines -----------------------------------------------------------*/
+#define MAGNETOMETRO_CALIBRADO    1 		//Define si el magnetometro se encuentra calibrado en Hard Iron a priori (0 ó 1)
+#define MAG_HIOFFSET_X 			-187 	//Ensayo de calibracion previo, depende mucho del ambiente a medir
+#define MAG_HIOFFSET_Y 			 233	// Comprobar paper de STM: "Getting started with MotionFX sensor fusion library in X-CUBE-MEMS1expansion"
+#define MAG_HIOFFSET_Z			 91		//https://www.st.com/resource/en/user_manual/dm00394369-getting-started-with-motionfx-sensor-fusion-library-in-xcubemems1-expansion-for-stm32cube-stmicroelectronics.pdf
+
+#define ALGORITHM_FREQ  50.0f /* Frecuencia de ejecucción del algoritomo, necesita ser modificada desde el MX TIM6*/
+
+#define ALGO_PERIOD  ((int)(1000.0f / ALGORITHM_FREQ)) /* Algorithm period [ms] */
+#define MOTION_FX_ENGINE_DELTATIME  ((float)(1.0f / ALGORITHM_FREQ)) //periodo de computacion de f. Kalman en [s]
+
+#define FREC_CALIB_MAGNETO  40  //Frecuencia de acualizacion del codigo de calibracion del magentometro
+
+#define ATIME_REF   (0.9f)	//Entre 0 y 1 para ponderar magnetometro
+#define MTIME_REF	(0.667f)
+#define FRTIME_REF	(1.5f)
+	//Descripcion dada por las datasheets de ST:
+	/*ATime, MTime, FrTime represent the weighting stability of sensors for prediction (trust factor), from 0 to 1.
+	Default values are recommended.
+	– ATime: lowering the value will increase the accelerometer weight and sensitivity towards external
+	acceleration. If the application experiences low acceleration (<1g) most of time, it is recommended to
+	increase the value.
+	– MTime, FrTime: for 9X solution, the lower value will increase the weight of magnetometer reading. If
+	the application experiences low magnetic interference (<50 μT) most of time, it is recommended to
+	increase the value.*/
+	/*Float ATime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase
+	(see below) in static condition (no motion); it is convenient to set it to a high value if
+	accelerometer is considered unreliable because there are large offset and gain errors.
+	Float MTime: 0.5 to 10; if it is low, magnetometer is trusted more in the update phase
+	(see below) in dynamic condition; it is convenient to set it to a high value if magnetometer
+	is unreliable because of magnetic anomalies or imperfect hard/soft iron compensation. In
+	the static condition, the magnetometer is not trusted.
+	Float FrTime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase
+	(see below) in dynamic condition (high-g motion); it is convenient to set it to high value to
+	reduce the effect of high-g motion, or if the accelerometer is considered unreliable*/
