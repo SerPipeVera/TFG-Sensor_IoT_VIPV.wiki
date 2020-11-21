@@ -1,7 +1,7 @@
 
 # Bienvenid@ a la Wiki del proyecto de Sensor IoT para VIPV!
 
-El contenido de las siguientes páginas pretende ayudar al usuario del dispositivo desarrollado a comprender, modificar y mejorar el funcionamiento del sensor IoT para la medida del recurso solar sobre automóviles. El proyecto de software se encuentra desarrollado sobre la plataforma de STMCUBE-IDE, siendo también exportable a otros entornos. El código de la aplicación implementado hace uso del paquete de librerías XCLD-GEN sobre la placa de desarrollo B-L475E-IOT01A, ambas de ST.
+El contenido de las siguientes páginas pretende ayudar al usuario del dispositivo desarrollado a comprender, modificar y mejorar el funcionamiento del sensor IoT para la medida del recurso solar sobre automóviles. El proyecto de software se encuentra desarrollado sobre la plataforma de STMCUBE-IDE, siendo también exportable a otros entornos. El código de la aplicación implementado hace uso del paquete de librerías XCLD-GEN sobre la placa de desarrollo B-L475E-IOT01A, ambas de ST. Se recomienda al lector interesado que consulte la memoria del Trabajo Final de Grado para obtener una información mucho más detallada de todo el proyecto, publicada en el siguiente enlace (enlace todavía no disponible)
 
 ## Introducción
 
@@ -22,8 +22,11 @@ Para el desarrollo del dispositivo, se han empleado una serie de componentes que
 
 Además de dicha memoria, todos los archivos del proyecto (proyectos de simulación, de fabricación de PCB, datos de ensayos realizados, códigos...) se encuentran anexados en el siguiente enlace: [Anexo Material Sensor IoT VIPV](https://1drv.ms/u/s!Ao970LXq6wi2oxadf0IO76O5TrwR?e=pMnSlM)
 
+## Futuros trabajos
+Aunque el proyecto se encuentre en un estado plenamente funcional y concluido de acuerdo con los objetivos que se marcaron, se pueden plantear alguna serie de mejoras sobre este de cara a mejorar sus prestaciones todavía aún más.
+
 ## Contacto
-Para cualquier consulta, duda o comentario sobre el proyecto, no dudes en ponerte en contacto conmigo, cualquier clase de feedback es bienvenido!
+Para cualquier consulta, duda o comentario sobre el proyecto, no dudes en ponerte en contacto conmigo, cualquier clase de feedback es bienvenido! 
 
 Contacto:
 Email-> serveramz@hotmail.com
