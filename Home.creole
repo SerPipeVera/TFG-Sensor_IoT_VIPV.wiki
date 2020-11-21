@@ -8,7 +8,7 @@ El contenido de las siguientes páginas pretende ayudar al usuario del dispositi
 El proyecto de software se encuentra desarrollado para la plataforma de STMCUBE-IDE, siendo también importable a otros entornos. El código implementado se basa en el uso de una serie de librerías, algunas por cuenta del autor, y dos grupos de ellas proporcionadas por STMicroelectronics. Estos conjuntos de librerías o paquetes de expansión software son:
 
 **X-CUBE-CLD-GEN**. Este paquete de librerías contiene toda clase de ficheros y directorios para implementar aplicaciones de IoT sobre algunas de las placas de desarrollo de . Además, ofrece la posibilidad de proyectos preconfigurados de conexión con plataformas IoT como son AWS, Groove disponible en el siguiente [enlace](https://www.st.com/en/embedded-software/x-cube-cld-gen.html). Los ficheros empleados de la librería se encuentran en gran medida contenidos en el proyecto de ejemplo del siguiente directorio dentro de las librerías de X-CLD-GEN:
-_X CLD GEN\en.x-cube-cld-gen\STM32CubeExpansion_Cloud_CLD_GEN_V1.0.0\Projects\B-L475E-IOT01\Applications\Cloud\GenericMQTT\SW4STM32\B-L475E-IOT01_GenericMQTT_
+> _en.x-cube-cld-gen\STM32CubeExpansion_Cloud_CLD_GEN_V1.0.0\Projects\B-L475E-IOT01\Applications\Cloud\GenericMQTT\SW4STM32\B-L475E-IOT01_GenericMQTT_
 La red inalámbrica empleada es Wi-Fi a un determinado hotspot. Dicho punto de conexión, se encuentra configurado en el código para que sea buscado por el módulo Wi-Fi mediante por sus parámetros:
 * SSID: "WIFI_TFGSVM"
 * Password: "Heliodorum98"
