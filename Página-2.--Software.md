@@ -83,7 +83,7 @@ Las macros que pueden ser modificadas por el usuario en este fichero se encuentr
 
 `#define MAGNETOMETRO_CALIBRADO    1 `		//Macro para predefinir si el IMU magnetómetro se encuentra calibrado en Hard Iron a priori (0 ó 1)
 
-/* Valores del ensayo de calibración realizado para el magnetómetro. Fue un ensayo de calibración básico de Hard-Iron que podría mejorarse o recalibrarse según el entorno, incluso ver si la transmisión de datos del transceptor le influye al Soft-Iron del magnetómetro. La calibración se lleva a cabo por la función Magneto_Sensor_Handler().*/ 
+> Valores del ensayo de calibración realizado para el magnetómetro. Fue un ensayo de calibración básico de Hard-Iron que podría mejorarse o recalibrarse según el entorno, incluso ver si la transmisión de datos del transceptor le influye al Soft-Iron del magnetómetro. La calibración se lleva a cabo por la función **__Magneto_Sensor_Handler()__**.
 
 `#define MAG_HIOFFSET_X 	-187 `	//Valor de calibración del offset en X del Hard-Iron del magnetómetro, a modificar en futuras calibraciones
 
