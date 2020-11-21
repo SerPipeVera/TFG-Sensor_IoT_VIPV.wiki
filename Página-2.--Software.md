@@ -108,8 +108,8 @@ Se recomienda al usuario que vaya a desarrollar el ajuste de estos parámetros q
 
 `#define FRTIME_REF  (1.5f)`    //Para ponderar el acelerómetro en estado dinámico
 
-/*Descripcion dada por las datasheets de ST:
+> Descripción dada por los documentos de ST:
 
-* Float ATime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase (see below) in static condition (no motion); it is convenient to set it to a high value if accelerometer is considered unreliable because there are large offset and gain errors.
-* Float MTime: 0.5 to 10; if it is low, magnetometer is trusted more in the update phase (see below) in dynamic condition; it is convenient to set it to a high value if magnetometer is unreliable because of magnetic anomalies or imperfect hard/soft iron compensation. In the static condition, the magnetometer is not trusted.
-* Float FrTime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase (see below) in dynamic condition (high-g motion); it is convenient to set it to high value to reduce the effect of high-g motion, or if the accelerometer is considered unreliable.*/
+> * Float ATime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase (see below) in static condition (no motion); it is convenient to set it to a high value if accelerometer is considered unreliable because there are large offset and gain errors.
+> * Float MTime: 0.5 to 10; if it is low, magnetometer is trusted more in the update phase (see below) in dynamic condition; it is convenient to set it to a high value if magnetometer is unreliable because of magnetic anomalies or imperfect hard/soft iron compensation. In the static condition, the magnetometer is not trusted.
+> * Float FrTime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase (see below) in dynamic condition (high-g motion); it is convenient to set it to high value to reduce the effect of high-g motion, or if the accelerometer is considered unreliable.
