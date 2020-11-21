@@ -52,25 +52,26 @@ Comentando y descomentando los siguientes defines, se consigue que el proyecto i
 ### MACROS de Parámetros Importantes
 Estos son algunos de los parámetros más importantes a modificar por el usuario de la aplicación, como periodos de los hilos de ejecución:
 
-#define PERIODO_PUBLI_DATOS         60 	//**Periodo de publicación de datos a la nube**, en segundos, ha de ser entero
+`#define PERIODO_PUBLI_DATOS         60 `	//**Periodo de publicación de datos a la nube**, en segundos, ha de ser entero
 
-#define PERIODO_LECTURA_DATOS         1	//**Periodo de muestreo de los datos**, en segundos, ha de ser entero
+`#define PERIODO_LECTURA_DATOS         1`	//**Periodo de muestreo de los datos**, en segundos, ha de ser entero
 
-#define PERIODO_RECUPERA_DATOS         20 	//****Periodo de recuperación de los datos sin publicar**, en segundos, ha de ser entero. 
+`#define PERIODO_RECUPERA_DATOS         20 `	//****Periodo de recuperación de los datos sin publicar**, en segundos, ha de ser entero. 
 El [periodo mínimo de ThingSpeak]( https://thingspeak.com/pages/license_faq) para recuperar los datos es de 15 seg  */
 										  
 
-#define T_MEDICION         3     //Tiempo en ms durante el cual permanece midiendo un módulo FV
+`#define T_MEDICION         3 `    //Tiempo en ms durante el cual el ADC permanece midiendo un módulo FV, para después extraer su media.
 
-#define T_ESPERA          5	   //Tiempo que espera entre permutaciones de los BJT para tomar las medidas, por si acaso, grande, no hay prisa
-#define NMAX_MODULOS         5	   // Nº de módulos fotovoltaicos del sensor, NO MODIFICAR!
+`#define T_ESPERA          5`	   //Tiempo que espera en ms entre permutaciones de los BJT para tomar las medidas, por si acaso, grande, no hay prisa
 
-#define FACTOR_OPAMP         4.0f     //Ganancia del amplificador operacional para mejorar rango dinámico del Sensor Hall, definido en el CUBE-MX
+`#define NMAX_MODULOS         5`	   // Nº de módulos fotovoltaicos del sensor, NO MODIFICAR!
 
-#define SENS_HALL         0.7984f     /***Sensibilidad corriente tensión del sensor Hall**, obtenido en el ensyo de caraterización de este*/
+`#define FACTOR_OPAMP         4.0f `    //Ganancia del amplificador operacional para mejorar rango dinámico del Sensor Hall, definido en el CUBE-MX
 
-#define VREF_ADC 	    3300.0f    //Tension de referencia del ADC en mV
+`#define SENS_HALL         0.7984f`     /***Sensibilidad corriente tensión del sensor Hall**, obtenido en el ensyo de caraterización de este*/
 
-#define NIVELES_ADC     4095.0f 	//Nº de niveles de los 12b del ADC
+`#define VREF_ADC 	    3300.0f `   //Tensión de referencia del ADC en mV, se ha intentado modificar por software para aumentar la precisión del ADC, pero sin éxito, no modificar.
 
-#define NMAX_VUELTAS_OCIO  	3		//Nº maximo de vueltas al bucle de publicacion en estado ocioso para meterse al modo de bajo consumo
+`#define NIVELES_ADC     4095.0f` 	//Nº de niveles de los 12b del ADC, configurado desde el CUBE-MX
+
+`#define NMAX_VUELTAS_OCIO  	3`		//Nº máximo de vueltas al bucle de publicación en estado ocioso para meterse al modo de bajo consumo
