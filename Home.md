@@ -1,18 +1,19 @@
 
 # Bienvenid@ a la Wiki del proyecto de Sensor IoT para VIPV!
 
-El contenido de las siguientes páginas pretende ayudar al usuario del dispositivo desarrollado a comprender, modificar y mejorar el funcionamiento del sensor IoT desarrollado para la medida del recurso solar sobre automóviles. El proyecto de software se encuentra desarrollado para la plataforma de STMCUBE-IDE, siendo también importable a otros entornos. El código de la aplicación implementado hace uso del paquete de librerías XCLD-GEN sobre la placa de desarrollo B-L475E-IOT01A, ambas de ST.
+El contenido de las siguientes páginas pretende ayudar al usuario del dispositivo desarrollado a comprender, modificar y mejorar el funcionamiento del sensor IoT para la medida del recurso solar sobre automóviles. El proyecto de software se encuentra desarrollado sobre la plataforma de STMCUBE-IDE, siendo también exportable a otros entornos. El código de la aplicación implementado hace uso del paquete de librerías XCLD-GEN sobre la placa de desarrollo B-L475E-IOT01A, ambas de ST.
 
 ## Introducción
 
-El proyecto de software se encuentra desarrollado para la plataforma de STMCUBE-IDE, siendo también importable a otros entornos. El código implementado se basa en el uso de una serie de librerías, algunas por cuenta del autor, y dos grupos de ellas proporcionadas por STMicroelectronics. Estos conjuntos de librerías o paquetes de expansión software son:
-
-**X-CUBE-CLD-GEN**. Este paquete de librerías contiene toda clase de ficheros y directorios para implementar aplicaciones de IoT sobre algunas de las placas de desarrollo de . Además, ofrece la posibilidad de proyectos preconfigurados de conexión con plataformas IoT como son AWS, Groove disponible en el siguiente [enlace](https://www.st.com/en/embedded-software/x-cube-cld-gen.html). Los ficheros empleados de la librería se encuentran en gran medida contenidos en el proyecto de ejemplo del siguiente directorio dentro de las librerías de X-CLD-GEN:
-> _en.x-cube-cld-gen\STM32CubeExpansion_Cloud_CLD_GEN_V1.0.0\Projects\B-L475E-IOT01\Applications\Cloud\GenericMQTT\SW4STM32\B-L475E-IOT01_GenericMQTT_
-La red inalámbrica empleada es Wi-Fi a un determinado hotspot. Dicho punto de conexión, se encuentra configurado en el código para que sea buscado por el módulo Wi-Fi mediante por sus parámetros:
+El código implementado se basa en el uso de una serie de librerías, algunas por cuenta del autor, y dos grupos de ellas proporcionadas por STMicroelectronics. La red inalámbrica empleada es Wi-Fi a un determinado hotspot. Dicho punto de conexión, se encuentra configurado en el código para que sea buscado por el módulo Wi-Fi mediante por sus parámetros:
 * SSID: "WIFI_TFGSVM"
 * Password: "Heliodorum98"
 * Nivel de cifrado: WPA2
+
+Estos conjuntos de librerías o paquetes de expansión software son:
+
+**X-CUBE-CLD-GEN**. Este paquete de librerías contiene toda clase de ficheros y directorios para implementar aplicaciones de IoT sobre algunas de las placas de desarrollo de . Además, ofrece la posibilidad de proyectos preconfigurados de conexión con plataformas IoT como son AWS, Groove disponible en el siguiente [enlace](https://www.st.com/en/embedded-software/x-cube-cld-gen.html). El proyecto de ejemplo del que se partió como base de la comunicación inalámbrica y la publicación de datos se encuentra contenido en el siguiente directorio dentro de las librerías de X-CLD-GEN:
+> _en.x-cube-cld-gen\STM32CubeExpansion_Cloud_CLD_GEN_V1.0.0\Projects\B-L475E-IOT01\Applications\Cloud\GenericMQTT\SW4STM32\B-L475E-IOT01_GenericMQTT_
 
 **X-CUBE-MEMS1**. ST ofrece una serie de librerías precompiladas (librerías estáticas .a) para diferentes aplicaciones de sus MEMS. Estas, permiten extraer datos de movimiento, orientación, velocidad, inclinación, reconocimiento de gestos... a partir de la fusión y filtrado de los datos en bruto de algunos componentes, como son el giroscopio y acelerómetro LSM6DSL, y el magnetómetro digital LIS3MDL. Gracias al uso de estas librerías que hacen uso del filtro de Kalman y de la fusión de datos de los sensores, a partir de algebra trigonométrica (mejor no entrar en ella), se extraen los datos de inclinaciones sobre los ejes X e Y respecto al plano horizontal, y la orientación magnética del sensor respecto al norte. Las librarías se pueden importar desde la interfaz de CUBE-MX aunque también están disponibles en este [enlace](https://www.st.com/en/embedded-software/x-cube-mems1.html)
 
@@ -21,7 +22,7 @@ Para el desarrollo del dispositivo, se han empleado una serie de componentes que
 
 Además de dicha memoria, todos los archivos del proyecto (proyectos de simulación, de fabricación de PCB, datos de ensayos realizados, códigos...) se encuentran anexados en el siguiente enlace: [Anexo Material Sensor IoT VIPV](https://1drv.ms/u/s!Ao970LXq6wi2oxadf0IO76O5TrwR?e=pMnSlM)
 
-
+## Contacto
 Para cualquier consulta, duda o comentario sobre el proyecto, no dudes en ponerte en contacto conmigo, cualquier clase de feedback es bienvenido!
 
 Contacto:
