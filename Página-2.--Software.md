@@ -50,24 +50,27 @@ Comentando y descomentando los siguientes defines, se consigue que el proyecto i
 
 
 ### MACROS de Parámetros Importantes
-Estos son algunos de los parámetros más importantes a modificar por el usuario de la aplaicación
-#define PERIODO_PUBLI_DATOS      60 	//Periodo de publicacion de datos a la nube, en segundos, ha de ser entero
-#define PERIODO_LECTURA_DATOS     1		//Periodo de lectura de los datos
-#define PERIODO_RECUPERA_DATOS   20 	/*periodo minimo de ThingSpeak para recuperar los datos es de 15 seg
-										 https://thingspeak.com/pages/license_faq   */
+Estos son algunos de los parámetros más importantes a modificar por el usuario de la aplicación, como periodos de los hilos de ejecución:
 
-#define T_MEDICION		  3     //Tiempo en ms durante el cual permanece midiendo un módulo FV
-#define T_ESPERA		  5	   //Tiempo que espera entre permutaciones de los BJT para tomar las medidas, por si acaso, grande, no hay prisa
-#define NMAX_MODULOS 	  5	   // numero de modulos fotovoltaicos del sensor
+#define PERIODO_PUBLI_DATOS         60 	//**Periodo de publicación de datos a la nube**, en segundos, ha de ser entero
 
-#define FACTOR_OPAMP 	  4.0f			//Ganancia del amplificador opereacional para mejorar rango dinamico
-#define SENS_HALL  		0.7984f		/*Sensibilidad corriente tensión del sensor Hall,
-									a tener también en cuenta las caidas de tensión en los interruptores BJT, etc*/
+#define PERIODO_LECTURA_DATOS         1	//**Periodo de muestreo de los datos**, en segundos, ha de ser entero
+
+#define PERIODO_RECUPERA_DATOS         20 	//****Periodo de recuperación de los datos sin publicar**, en segundos, ha de ser entero. 
+El [periodo mínimo de ThingSpeak]( https://thingspeak.com/pages/license_faq) para recuperar los datos es de 15 seg  */
+										  
+
+#define T_MEDICION         3     //Tiempo en ms durante el cual permanece midiendo un módulo FV
+
+#define T_ESPERA          5	   //Tiempo que espera entre permutaciones de los BJT para tomar las medidas, por si acaso, grande, no hay prisa
+#define NMAX_MODULOS         5	   // Nº de módulos fotovoltaicos del sensor, NO MODIFICAR!
+
+#define FACTOR_OPAMP         4.0f     //Ganancia del amplificador operacional para mejorar rango dinámico del Sensor Hall, definido en el CUBE-MX
+
+#define SENS_HALL         0.7984f     /***Sensibilidad corriente tensión del sensor Hall**, obtenido en el ensyo de caraterización de este*/
 
 #define VREF_ADC 	    3300.0f    //Tension de referencia del ADC en mV
+
 #define NIVELES_ADC     4095.0f 	//Nº de niveles de los 12b del ADC
 
 #define NMAX_VUELTAS_OCIO  	3		//Nº maximo de vueltas al bucle de publicacion en estado ocioso para meterse al modo de bajo consumo
-
-#define SUPER_O    			167	   //para imprimir el caracter 'º', en ASCII
-
