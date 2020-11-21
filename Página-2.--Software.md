@@ -91,32 +91,28 @@ Las macros que pueden ser modificadas por el usuario en este fichero se encuentr
 
 `#define MAG_HIOFFSET_Z		91`	//Valor de calibración del offset en Z del Hard-Iron del magnetómetro, a modificar en futuras calibraciones
 
-`#define ALGORITHM_FREQ  50.0f` /* Frecuencia de ejecución del algoritmo en ms, necesita ser modificada desde el CUBE-MX TIM6. Se ha tomado este valor en base a las recomendaciones del documento anterior de ST*/
+`#define ALGORITHM_FREQ  50.0f` /* Frecuencia de ejecución del algoritmo en Hz, necesita ser modificada desde el CUBE-MX TIM6. Se ha tomado este valor en base a las recomendaciones del documento anterior de ST*/
 
-#define ALGO_PERIOD  ((int)(1000.0f / ALGORITHM_FREQ)) /* Algorithm period [ms] */
-#define MOTION_FX_ENGINE_DELTATIME  ((float)(1.0f / ALGORITHM_FREQ)) //periodo de computacion de f. Kalman en [s]
+`#define ALGO_PERIOD  ((int)(1000.0f / ALGORITHM_FREQ)) `  /* Periodo del algoritmo a partir de la frecuencia anterior [ms] */
 
-#define FREC_CALIB_MAGNETO  40  //Frecuencia de actualizacion del código de calibración del magnetómetro
+`#define MOTION_FX_ENGINE_DELTATIME`  ((float)(1.0f / ALGORITHM_FREQ)) //Periodo de computación del filtro de Kalman en [s], a partir de macro anterior
 
-#define ATIME_REF   (0.9f)	//Entre 0 y 1 para ponderar magnetómetro más en estado estático
-#define MTIME_REF   (0.667f)   //Para ponderar el magnetómetro en estado dinámico
-#define FRTIME_REF  (1.5f)    //Para ponderar el acelerómetro en estado dinámico
-	//Descripcion dada por las datasheets de ST:
-	/*ATime, MTime, FrTime represent the weighting stability of sensors for prediction (trust factor), from 0 to 1.
-	Default values are recommended.
-	– ATime: lowering the value will increase the accelerometer weight and sensitivity towards external
-	acceleration. If the application experiences low acceleration (<1g) most of time, it is recommended to
-	increase the value.
-	– MTime, FrTime: for 9X solution, the lower value will increase the weight of magnetometer reading. If
-	the application experiences low magnetic interference (<50 μT) most of time, it is recommended to
-	increase the value.*/
-	/*Float ATime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase
+`#define FREC_CALIB_MAGNETO  40`  //Frecuencia de actualización del código de calibración del magnetómetro [Hz], solo empleado para la calibración del magnetómetro
+
+### Parámetros de calibración del Algoritmo de Fusión
+Se recomienda al usuario que vaya a desarrollar el ajuste de estos parámetros que consulte el [documento de ST que explica detalladamente ](https://www.st.com/resource/en/user_manual/dm00394369-getting-started-with-motionfx-sensor-fusion-library-in-xcubemems1-expansion-for-stm32cube-stmicroelectronics.pdf) su funcionalidad. Sus valores ponderarán más desempeño de algunos sensores frente a otros en ciertas circunstancias de movimiento, a la hora de fusionar sus datos en bruto para extraer información. Por así decirse, son análogos a los parámetros de un PID, debe de estudiarse bien los fenómenos que puedan interferir con los diferentes sensores y realizarse ensayos experimentales para dar con una combinación que ofrezca unos buenos resultados. Los valores establecidos para la aplicación se basaron en un par de pruebas hasta que se obtuvieron resultados aceptables, sin llegar a invertir mucho tiempo en esto. 
+`#define ATIME_REF   (0.9f)`	//Para ponderar el acelerómetro en bajas aceleraciones externas
+`#define MTIME_REF   (0.667f) `  //Para ponderar el magnetómetro en estado dinámico
+`#define FRTIME_REF  (1.5f)`    //Para ponderar el acelerómetro en estado dinámico
+	/*Descripcion dada por las datasheets de ST:
+
+	* Float ATime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase
 	(see below) in static condition (no motion); it is convenient to set it to a high value if
 	accelerometer is considered unreliable because there are large offset and gain errors.
-	Float MTime: 0.5 to 10; if it is low, magnetometer is trusted more in the update phase
+	* Float MTime: 0.5 to 10; if it is low, magnetometer is trusted more in the update phase
 	(see below) in dynamic condition; it is convenient to set it to a high value if magnetometer
 	is unreliable because of magnetic anomalies or imperfect hard/soft iron compensation. In
 	the static condition, the magnetometer is not trusted.
-	Float FrTime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase
+	* Float FrTime: 0.5 to 10; if it is low, accelerometer is trusted more in the update phase
 	(see below) in dynamic condition (high-g motion); it is convenient to set it to high value to
-	reduce the effect of high-g motion, or if the accelerometer is considered unreliable*/
+	reduce the effect of high-g motion, or if the accelerometer is considered unreliable.*/
