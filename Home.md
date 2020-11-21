@@ -24,11 +24,14 @@ Además de dicha memoria, todos los archivos del proyecto (proyectos de simulaci
 
 ## Futuros trabajos
 Aunque el proyecto se encuentre en un estado plenamente funcional y concluido de acuerdo con los objetivos que se marcaron, se pueden plantear alguna serie de mejoras sobre éste de cara a mejorar sus prestaciones aún más. Algunos de los posibles futuros trabajos que se plantean sobre el sensor (a parte de realizar la correspondiente campaña de medidas sobre vehículos en circulación) son:
-* Exportar el proyecto a otro servidor de IoT en la nube. A pesar de que ThingSpeak es gratuito, ofrece algunas limitaciones a estudiantes con su cuenta gratuita. Una posible solución, sería adquirir uno de sus [https://thingspeak.com/prices](licencias de uso), o bien usar otras plataformas más profesionales como AWS, Microsoft Azure IoT Hub, Google Cloud, IBM IoT, CiscoIoT Cloud, Ubidots, Exosite, GroveStreams, y un largo etc.
+* Cambiar la estrategia de conexión inalámbrica a otras redes como son BLE, LoRa o SigFox. Las redes WAN LoRa y SigFox se descartaron en su momento por no disponer del transceptor adecuado por la placa para LoRa (no incluía esta modulación al no ser el transceptor 
+* Exportar el proyecto a otro servidor de IoT en la nube. A pesar de que ThingSpeak es gratuito, ofrece algunas limitaciones a estudiantes con su cuenta gratuita. Una posible solución, sería adquirir uno de sus [https://thingspeak.com/prices](licencias de uso), o bien usar otras plataformas más profesionales que ofrezcan mayores prestaciones como AWS, Microsoft Azure IoT Hub, Google Cloud, IBM IoT, CiscoIoT Cloud, Ubidots, Exosite, GroveStreams, y un largo etc.
 
 ## Contacto
 Para cualquier consulta, duda o comentario sobre el proyecto, no dudes en ponerte en contacto conmigo, cualquier clase de feedback es bienvenido! 
 
 Contacto:
+
 Email-> serveramz@hotmail.com
+
 LinkedIn-> [Sergio Vera Muñoz](https://www.linkedin.com/in/sergioveramunoz/)
