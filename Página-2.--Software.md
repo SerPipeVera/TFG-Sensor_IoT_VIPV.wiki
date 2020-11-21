@@ -1,4 +1,4 @@
-El proyecto software se encuentra estructurado de forma que sea comprensible para los usuarios mediante abundantes comentarios, mensajes de depuración por consola y el uso de macros. A continuación, se detallan algunas de estas para ayudar al usuario a realizar modificaciones sobre el software de la forma más rápida posible.
+El proyecto software se encuentra estructurado de forma que sea comprensible para los usuarios mediante abundantes comentarios, mensajes de depuración por consola y el uso de macros. A continuación, se detallan algunas de estas para ayudar al usuario a realizar modificaciones sobre el software de la forma más rápida posible, en los ficheros de cabecera del directorio _Core/Inc_.
 
 ## Fichero "main.h"
 
@@ -28,3 +28,5 @@ Conexión con el broker MQTT: para la aplicación, se ha empleado el [broker pro
 `#define CANAL1_THINSPEAK_WR_APIKEY "channels/1035442/publish/8NDUTS0CEEN302UK"`   //Cadena del canal 1, a modificar para exportar el proyecto a otra cuenta de ThingSpeak
 
 `#define CANAL2_THINSPEAK_WR_APIKEY "channels/1080517/publish/62D7OVDI6RMUXRRA"` //Idem para el otro canal
+
+## Fichero "main.h"
