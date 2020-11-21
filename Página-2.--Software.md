@@ -29,4 +29,45 @@ Conexión con el broker MQTT: para la aplicación, se ha empleado el [broker pro
 
 `#define CANAL2_THINSPEAK_WR_APIKEY "channels/1080517/publish/62D7OVDI6RMUXRRA"` //Idem para el otro canal
 
-## Fichero "main.h"
+***
+
+## Fichero "AppIoT_TFG_VIPV.h"
+
+Fichero de cabecera de la aplicación principal del código. Contiene algunas macros a modificar por el usuario y algunas directivas de compilación parcial. Gracias a estas, se puede conseguir que el compilador genere un código y otro con diferentes funcionalidades del sensor. A continuación, se detallan las de interés, entre las líneas 25 y 60 del fichero:
+
+### Directivas de Compilación
+Comentando y descomentando los siguientes defines, se consigue que el proyecto incluya o no algunas de sus funcionalidades. Se recomienda comenzar con las directivas ENABLE_SLEEP, ENABLE_LOWPWR, ENABLE_PULSADOR comentadas para inhabilitarlas, y despues ir descomentándolas y depurándolas sobre la placa para ver su funcionalidad.
+
+`//#define ENABLE_SLEEP`  /* Habilita que el sensor entre en modo ShutDown para ahorrar enegía durante la noche*/
+
+`#define ENABLE_IMPRIMIR_MUESTRAS`  /*Habilita que el sensor transmita mensajes de depuración mediante un puerto COM del ordenador. Para visualizarlo, se recomienda emplear algún emulador como [TeraTerm](https://download.cnet.com/Tera-Term/3000-2094_4-75766675.html) o el monitor serie de Arduino, aunque recomiendo más TeraTerm. Los parámetros de la comunicación USART son: baudrate=115200, 8 bits de longitud, sin paridad y 1 bit de parada. */
+
+`//#define ENABLE_LOWPWR`   /*Habilita que el MCU entre en modo de bajo consumo durante iteraciones ociosas al bucle principal, rebajando su frecuencia de reloj de 4 MHz a 400kHz. Con esto, se consigue una reducción del consumo medio de alrededor del 12%, aunque se ha apreciado en depuración que puede interferir con algunas funciones de muestreo al existir varios procesos secundarios en ejecución, como DMAs, UART, ADC, ejecución del algoritmo de los MEMS, comunicación SPI con el módulo Wi-Fi, etc. Las funciones de bajo consumo se encuentran en el fichero desarrollado _Low_Power.h_*/
+
+`//#define ENABLE_PULSADOR` /*Habilita que el pulsador de usuario de la placa (botón azul) sea empleado para interrumpir la publicación de mensajes recabados, como mecanismo de depuración e interacción con el usuario. */
+
+`#define PUBLI_DATOS_THINGSPEAK`   /*Habilita que el código publique de forma automática las medidas tomadas. Puede emplearse para depurar otras funcionalidades del software sin tener que consumir recursos de la nube o tener el hotspot activado */
+
+
+### MACROS de Parámetros Importantes
+Estos son algunos de los parámetros más importantes a modificar por el usuario de la aplaicación
+#define PERIODO_PUBLI_DATOS      60 	//Periodo de publicacion de datos a la nube, en segundos, ha de ser entero
+#define PERIODO_LECTURA_DATOS     1		//Periodo de lectura de los datos
+#define PERIODO_RECUPERA_DATOS   20 	/*periodo minimo de ThingSpeak para recuperar los datos es de 15 seg
+										 https://thingspeak.com/pages/license_faq   */
+
+#define T_MEDICION		  3     //Tiempo en ms durante el cual permanece midiendo un módulo FV
+#define T_ESPERA		  5	   //Tiempo que espera entre permutaciones de los BJT para tomar las medidas, por si acaso, grande, no hay prisa
+#define NMAX_MODULOS 	  5	   // numero de modulos fotovoltaicos del sensor
+
+#define FACTOR_OPAMP 	  4.0f			//Ganancia del amplificador opereacional para mejorar rango dinamico
+#define SENS_HALL  		0.7984f		/*Sensibilidad corriente tensión del sensor Hall,
+									a tener también en cuenta las caidas de tensión en los interruptores BJT, etc*/
+
+#define VREF_ADC 	    3300.0f    //Tension de referencia del ADC en mV
+#define NIVELES_ADC     4095.0f 	//Nº de niveles de los 12b del ADC
+
+#define NMAX_VUELTAS_OCIO  	3		//Nº maximo de vueltas al bucle de publicacion en estado ocioso para meterse al modo de bajo consumo
+
+#define SUPER_O    			167	   //para imprimir el caracter 'º', en ASCII
+
