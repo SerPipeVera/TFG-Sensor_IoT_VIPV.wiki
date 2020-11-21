@@ -79,14 +79,17 @@ El [periodo mínimo de ThingSpeak]( https://thingspeak.com/pages/license_faq) pa
 ***
 
 ## Fichero "mi_MEMS.h"
-Las macros que pueden ser modificadas por el usuario en este fichero se encuentran entre las líneas 30 Y 65.
+Las macros que pueden ser modificadas por el usuario en este fichero se encuentran entre las líneas 30 Y 65. Las frecuencias tomadas para la aplicaciñon se han tomado de [este documento de ST](https://www.st.com/resource/en/user_manual/dm00394369-getting-started-with-motionfx-sensor-fusion-library-in-xcubemems1-expansion-for-stm32cube-stmicroelectronics.pdf).
  función Magneto_Sensor_Handler()
 
-/* Private defines -----------------------------------------------------------*/
+
 #define MAGNETOMETRO_CALIBRADO    1 		//Define si el magnetometro se encuentra calibrado en Hard Iron a priori (0 ó 1)
-#define MAG_HIOFFSET_X 			-187 	//Ensayo de calibracion previo, depende mucho del ambiente a medir
-#define MAG_HIOFFSET_Y 			 233	// Comprobar paper de STM: "Getting started with MotionFX sensor fusion library in X-CUBE-MEMS1expansion"
-#define MAG_HIOFFSET_Z			 91		//https://www.st.com/resource/en/user_manual/dm00394369-getting-started-with-motionfx-sensor-fusion-library-in-xcubemems1-expansion-for-stm32cube-stmicroelectronics.pdf
+
+`#define MAG_HIOFFSET_X 			-187 `	//Ensayo de calibracion previo, depende mucho del ambiente a medir
+
+`#define MAG_HIOFFSET_Y 		233`	// Comprobar paper de STM: "Getting started with MotionFX sensor fusion library in X-CUBE-MEMS1expansion"
+
+`#define MAG_HIOFFSET_Z			 91`	//
 
 #define ALGORITHM_FREQ  50.0f /* Frecuencia de ejecucción del algoritomo, necesita ser modificada desde el MX TIM6*/
 
