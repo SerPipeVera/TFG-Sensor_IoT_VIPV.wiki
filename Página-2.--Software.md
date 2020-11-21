@@ -60,15 +60,15 @@ Estos son algunos de los parámetros más importantes a modificar por el usuario
 El [periodo mínimo de ThingSpeak]( https://thingspeak.com/pages/license_faq) para recuperar los datos es de 15 seg  */
 										  
 
-`#define T_MEDICION         3 `    //Tiempo en ms durante el cual el ADC permanece midiendo un módulo FV, para después extraer su media.
+`#define T_MEDICION         3 `    //**Tiempo** en ms durante el cual el ADC permanece **midiendo la corriente de cada módulo FV**, para después extraer su media.
 
-`#define T_ESPERA          5`	   //Tiempo que espera en ms entre permutaciones de los BJT para tomar las medidas, por si acaso, grande, no hay prisa
+`#define T_ESPERA          5`	   //**Tiempo de espera en ms entre permutaciones de los BJT** para tomar las medidas, por si acaso, grande, no hay prisa
 
 `#define NMAX_MODULOS         5`	   // Nº de módulos fotovoltaicos del sensor, NO MODIFICAR!
 
 `#define FACTOR_OPAMP         4.0f `    //Ganancia del amplificador operacional para mejorar rango dinámico del Sensor Hall, definido en el CUBE-MX
 
-`#define SENS_HALL         0.7984f`     /***Sensibilidad corriente tensión del sensor Hall**, obtenido en el ensyo de caraterización de este*/
+`#define SENS_HALL         0.7984f`     //***Sensibilidad corriente tensión del sensor Hall**, obtenido en el ensyo de caraterización de este*/
 
 `#define VREF_ADC 	    3300.0f `   //Tensión de referencia del ADC en mV, se ha intentado modificar por software para aumentar la precisión del ADC, pero sin éxito, no modificar.
 
