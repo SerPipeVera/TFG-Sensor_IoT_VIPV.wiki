@@ -5,7 +5,7 @@ El contenido de las siguientes páginas pretende ayudar al usuario del dispositi
 
 ## Introducción
 
-El código implementado se basa en el uso de una serie de librerías, algunas por cuenta del autor, y dos grupos de ellas proporcionadas por STMicroelectronics. La red inalámbrica empleada es Wi-Fi a un determinado hotspot. Dicho punto de conexión, se encuentra configurado en el código para que sea buscado por el módulo Wi-Fi mediante por sus parámetros:
+El código implementado se basa en el uso de una serie de librerías, algunas por cuenta del autor, y dos grupos de ellas proporcionadas por STMicroelectronics. La red inalámbrica empleada es Wi-Fi a un hotspot determinado, haciendo uso del protocolo MQTT con conexión al broker online disponible por la plataforma IoT de [ThingSpeak](https://thingspeak.com/). Dicho punto de conexión, se encuentra configurado en el código para que sea buscado por el módulo Wi-Fi por sus parámetros:
 * SSID: "WIFI_TFGSVM"
 * Password: "Heliodorum98"
 * Nivel de cifrado: WPA2
