@@ -23,7 +23,8 @@ Conexión con el broker MQTT: para la aplicación, se ha empleado el [broker pro
 
 
 /* Cadenas de identificación de los canales 1 y 2 de publicación de datos en ThingSpeak. Deben seguir la siguiente forma:
- channels/xxxxxxx/publish/yyyyyyyyyyyyyyy      -> Donde xxxxxxx es el nº de ID del canal, e yyyyyyyyyyyyyyy es su clave API de lectura del canal, accesible solo por el propietario de la cuenta de ThingSpeak.  */
+
+` channels/xxxxxxx/publish/yyyyyyyyyyyyyyy`      -> Donde xxxxxxx es el nº de ID del canal, e yyyyyyyyyyyyyyy es su clave API de escritura del canal, accesible solo por el propietario de la cuenta de ThingSpeak.  */
 
 `#define CANAL1_THINSPEAK_WR_APIKEY "channels/1035442/publish/8NDUTS0CEEN302UK"`   //Cadena del canal 1, a modificar para exportar el proyecto a otra cuenta de ThingSpeak
 
